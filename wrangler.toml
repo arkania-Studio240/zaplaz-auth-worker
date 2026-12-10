@@ -4,8 +4,19 @@ compatibility_date = "2024-09-01"
 
 [[kv_namespaces]]
 binding = "AUTH"
-id = "47a1a611a1844c6396ef2977ebe33688"
+id = "PEGA_AQUI_EL_ID_DEL_KV"
 
 [vars]
-BOT_USERNAME = "ZaplazTVbot"
-MAX_DEVICES  = "2"
+BOT_USERNAME = "ZaplazTVbot"            # tu bot de suscripciones (sin @)
+MAX_DEVICES  = "2"                      # dispositivos por cuenta de Telegram
+
+# Versión nueva para VIP (la app avisa cuando LATEST_CODE > su versionCode).
+# Para publicar una versión: sube el APK a un enlace público, cambia estas 4 líneas y `npx wrangler deploy`.
+LATEST_CODE  = "20"                     # = versionCode del build (3.8 → 20)
+LATEST_NAME  = "3.8"
+LATEST_URL   = ""                       # enlace de descarga del APK
+LATEST_NOTES = "Versión 3.8: planes Basic / Premium / VIP."
+
+# Secreto (NO va aquí):  npx wrangler secret put API_SECRET
+# Es la misma clave que pones en APP_API_SECRET del .env del bot.
+# Este Worker ya NO necesita el token del bot.
