@@ -13,7 +13,7 @@
 | Nombre | Tipo | Valor |
 |---|---|---|
 | BOT_USERNAME | Text | ZaplazTVbot |
-| MAX_DEVICES | Text | 2 |
+| LIMIT_BASIC / LIMIT_PREMIUM / LIMIT_VIP | Text | 1 / 2 / 3 (dispositivos por plan) |
 | API_SECRET | Secret | (inventa una clave de 40 letras/números; la misma va en Railway) |
 | AUTH | Binding → KV namespace | el KV llamado AUTH |
 
@@ -37,3 +37,17 @@ Reinicia el bot. Al arrancar sincroniza solo las suscripciones activas que ya te
 
 ## 3. App
 En `Auth.kt` cambia `AUTH_URL` por la URL del Worker y compila.
+
+## Películas solo para VIP (protegidas desde el servidor)
+La app ya no trae las direcciones de las listas de películas: las pide a este Worker (`/lists/vod/<id>`),
+que solo responde a cuentas VIP activas. Para que nadie pueda saltarse eso leyendo la lista directamente:
+1. Si el repositorio `arkania-Studio240/Movies_and_series` es tuyo, ponlo en **privado**.
+2. Crea en GitHub un token de solo lectura de ese repositorio (Fine-grained → Contents: Read) y guárdalo:
+   `npx wrangler secret put GITHUB_TOKEN`
+3. `npx wrangler deploy`
+Las versiones anteriores de la app (3.7 o menos) leen GitHub directamente: dejarán de ver películas al hacerlo privado,
+así que publica la 3.8 antes. Ojo: las direcciones de los videos dentro de las listas siguen siendo las originales.
+
+## Páginas legales
+`/terms` y `/privacy` se sirven desde este mismo Worker (la app y el bot enlazan a ellas). Revisa el texto en `src/index.js`
+(función `termsHtml` y `privacyHtml`), sobre todo la política de reembolsos, antes de publicar.

@@ -8,7 +8,10 @@ id = "PEGA_AQUI_EL_ID_DEL_KV"
 
 [vars]
 BOT_USERNAME = "ZaplazTVbot"            # tu bot de suscripciones (sin @)
-MAX_DEVICES  = "2"                      # dispositivos por cuenta de Telegram
+# Dispositivos por cuenta de Telegram según el plan
+LIMIT_BASIC   = "1"
+LIMIT_PREMIUM = "2"
+LIMIT_VIP     = "3"
 
 # Versión nueva para VIP (la app avisa cuando LATEST_CODE > su versionCode).
 # Para publicar una versión: sube el APK a un enlace público, cambia estas 4 líneas y `npx wrangler deploy`.
@@ -19,4 +22,6 @@ LATEST_NOTES = "Versión 3.8: planes Basic / Premium / VIP."
 
 # Secreto (NO va aquí):  npx wrangler secret put API_SECRET
 # Es la misma clave que pones en APP_API_SECRET del .env del bot.
+# Opcional (solo si tu repositorio de películas es PRIVADO):  npx wrangler secret put GITHUB_TOKEN
+#   → un token de GitHub con permiso de solo lectura del repositorio (Contents: Read).
 # Este Worker ya NO necesita el token del bot.
