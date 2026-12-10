@@ -1,0 +1,15 @@
+name = "zaplaz-auth"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+
+[[kv_namespaces]]
+binding = "AUTH"
+id = "PEGA_AQUI_EL_ID_DEL_KV"
+
+[vars]
+BOT_USERNAME = "TuBotDeSuscripciones"   # @usuario de TU bot de ventas (sin @)
+MAX_DEVICES  = "2"                      # dispositivos por cuenta de Telegram
+
+# Secreto (NO va aquí):  npx wrangler secret put API_SECRET
+# Es la misma clave que pones en APP_API_SECRET del .env del bot.
+# Este Worker ya NO necesita el token del bot.
