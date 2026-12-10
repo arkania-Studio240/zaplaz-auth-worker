@@ -9,6 +9,14 @@
    - La fecha de vencimiento se guarda en el Worker, así que **bloquea a tiempo aunque el bot esté apagado**.
    - Sin internet → deja entrar 24 h desde la última verificación correcta.
 
+## Valores para Cloudflare (Settings → Variables and Secrets)
+| Nombre | Tipo | Valor |
+|---|---|---|
+| BOT_USERNAME | Text | ZaplazTVbot |
+| MAX_DEVICES | Text | 2 |
+| API_SECRET | Secret | (inventa una clave de 40 letras/números; la misma va en Railway) |
+| AUTH | Binding → KV namespace | el KV llamado AUTH |
+
 ## 1. Subir el Worker (Cloudflare, gratis)
 Con Node.js instalado, en esta carpeta:
 ```
@@ -17,7 +25,7 @@ npx wrangler kv namespace create AUTH     # copia el id en wrangler.toml
 npx wrangler secret put API_SECRET        # inventa una clave larga (40+ letras y números)
 npx wrangler deploy                       # te da https://zaplaz-auth.xxx.workers.dev
 ```
-En `wrangler.toml` pon en `BOT_USERNAME` el @ de tu bot (sin @).
+`BOT_USERNAME` ya está puesto: `ZaplazTVbot`.
 
 ## 2. Bot
 Añade al `.env` del bot:

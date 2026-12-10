@@ -7,7 +7,7 @@ binding = "AUTH"
 id = "PEGA_AQUI_EL_ID_DEL_KV"
 
 [vars]
-BOT_USERNAME = "TuBotDeSuscripciones"   # @usuario de TU bot de ventas (sin @)
+BOT_USERNAME = "ZaplazTVbot"            # tu bot de suscripciones (sin @)
 MAX_DEVICES  = "2"                      # dispositivos por cuenta de Telegram
 
 # Secreto (NO va aquí):  npx wrangler secret put API_SECRET
