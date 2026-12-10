@@ -91,6 +91,18 @@ export default {
       return json({ active: isActive(s), end: s.end, plan: s.plan, name: t.name, renew: `https://t.me/${env.BOT_USERNAME}` });
     }
 
+    // Versión más reciente de la app: SOLO para plan VIP (los demás reciben 403).
+    if (p === "/app/latest") {
+      const tok = (req.headers.get("authorization") || "").replace("Bearer ", "");
+      const raw = tok && (await env.AUTH.get(`tok:${tok}`));
+      if (!raw) return json({ error: "unauthorized" }, 401);
+      const t = JSON.parse(raw);
+      if (t.device !== url.searchParams.get("device")) return json({ error: "unauthorized" }, 401);
+      const s = await getSub(env, t.uid);
+      if (!isActive(s) || s.plan !== "vip") return json({ error: "vip_only" }, 403);
+      return json({ code: Number(env.LATEST_CODE || 0), name: env.LATEST_NAME || "", url: env.LATEST_URL || "", notes: env.LATEST_NOTES || "" });
+    }
+
     return json({ ok: true, service: "zaplaz-auth" });
   },
 };
